@@ -1,0 +1,107 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+nav {
+  position: relative;
+}
+
+nav > ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background-color: black;
+}
+
+nav ul > li {
+  float: left;
+}
+
+nav ul li > a,
+.drop__btn {
+  display: inline-block;
+  padding: 15px 10px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  position: relative;
+  z-index: 10;
+  transition: color 0.4s;
+}
+
+nav ul li > a:hover {
+  color: black;
+}
+
+nav ul li > a::before {
+  content: '';
+  position: absolute;
+  z-index: -5;
+  inset: 0;
+  background-color: darkorange;
+  transform: translateY(90%);
+  transition: transform 0.3s ease-in-out;
+}
+
+nav ul li > a:hover::before {
+  transform: translateY(10%);
+  border-radius: 3px;
+}
+
+li.drop {
+  float: right;
+}
+
+.drop__content > a:hover {
+  background-color: darkgrey;
+}
+
+.drop:hover > .drop__btn::before {
+  transform: translateY(10%);
+}
+
+.drop:hover > .drop__btn {
+  color: black;
+}
+
+.drop__btn::after {
+  content: '▲';
+  display: inline-block;
+  margin-left: 25px;
+  transition: transform 0.4s ease-in 0.1s;
+}
+
+.drop:hover > .drop__btn::after {
+  transform: rotateX(180deg);
+}
+
+.drop:hover > .drop__content {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.drop__content {
+  visibility: hidden;
+  opacity: 0.1;
+  transform: translateY(-10%);
+  transition: opacity 0.4s, transform 0.5s;
+  background-color: lightgrey;
+  min-width: 125px;
+  box-shadow: 0px 2px 8px 0px grey;
+  position: absolute;
+  z-index: 1;
+  right: 0;
+}
+
+.drop__content > a {
+  display: block;
+  padding: 10px;
+  color: black;
+  text-decoration: none;
+  text-align: center;
+}
